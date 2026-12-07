@@ -30,6 +30,8 @@ computer, one click downloads it (when it's a free font) and a simple guide show
    - **Orange** (not installed, free to download): press **Download font**.
 5. You can type your own words in the **Preview text** box to see how each font looks with them.
 
+<img width="1919" height="1047" alt="ff" src="https://github.com/user-attachments/assets/28ab4c3d-191f-4e77-8f9f-672ebfc72098" />
+
 ## 4. Downloading and installing a font
 Press **Download font** on an orange result. The font is saved in `Downloads\FontFetch\<font name>` and a guide opens.
 

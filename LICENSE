@@ -1,0 +1,7 @@
+FontFetch source code: MIT License. Copyright (c) 2026.
+Permission is granted to use, copy, modify and distribute this software free of charge, without warranty.
+
+The data files in fontfetch/data (catalog.json and google_bank.npz) contain only the names, licence
+folders and numeric letter-shape summaries of fonts from the Google Fonts project (github.com/google/fonts).
+No font files are included. Fonts you download remain under their own licences (OFL, Apache 2.0 or UFL);
+a licence text is saved next to each download when available.

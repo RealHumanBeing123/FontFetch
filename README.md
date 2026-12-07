@@ -12,6 +12,10 @@ computer, one click downloads it (when it's a free font) and a simple guide show
   (about 30 MB, no admin rights, your own Python is untouched).
 - Internet for the first setup, and for downloading fonts and previews later.
 
+## Dark mode
+
+Open **View > Theme** and choose *Same as Windows* (default), *Light* or *Dark*. FontFetch remembers your choice and, with *Same as Windows*, switches by itself when Windows changes between light and dark.
+
 ## 2. Start it
 1. Unzip the FontFetch folder anywhere.
 2. Double-click **`install_and_run.bat`**. The first time it sets itself up (a few minutes), then opens the app.

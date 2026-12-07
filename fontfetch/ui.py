@@ -10,7 +10,7 @@ from PySide6.QtGui import QAction, QColor, QDesktopServices, QImage, QKeySequenc
 from PySide6.QtWidgets import (QApplication, QCheckBox, QComboBox, QDialog, QFileDialog, QFrame, QHBoxLayout, QLabel, QLineEdit,
                                QMainWindow, QMessageBox, QProgressBar, QPushButton, QScrollArea, QSizePolicy, QVBoxLayout, QWidget)
 
-from . import __version__, guide, identify
+from . import __version__, guide, identify, theme
 from .engine import PREVIEW_TEXT, Engine
 
 ORG = "FontFetch"
@@ -207,7 +207,9 @@ class ResultRow(QFrame):
         v.addLayout(top)
         self.preview = QLabel("Loading preview…" if not match.installed or True else "")
         self.preview.setMinimumHeight(54)
-        self.preview.setStyleSheet("background:white;color:#555;border:1px solid #ddd;")
+        self._pil = None
+        self.restyle()
+        theme.bus.changed.connect(self.restyle)
         v.addWidget(self.preview)
         row = QHBoxLayout()
         self.dl = QPushButton("Download font")
@@ -226,7 +228,19 @@ class ResultRow(QFrame):
         row.addWidget(self.note, 1)
         v.addLayout(row)
 
+    def restyle(self, *_):
+        """Light box with dark letters, or (in dark mode) a dark box with light letters."""
+        if theme.is_dark():
+            self.preview.setStyleSheet("background:#1b1b1f;color:#aaa;border:1px solid #4a4a55;")
+        else:
+            self.preview.setStyleSheet("background:white;color:#555;border:1px solid #ddd;")
+        if self._pil is not None:
+            self.set_preview(self._pil)
+
     def set_preview(self, pil_img):
+        self._pil = pil_img
+        if theme.is_dark():                       # the sample is black text on white: recolour it to light text on the dark box
+            pil_img = ImageOps.colorize(pil_img.convert("L"), black=(232, 232, 236), white=(27, 27, 31))
         pm = QPixmap.fromImage(pil_to_qimage(pil_img))
         if pm.width() > 640:
             pm = pm.scaledToWidth(640, Qt.SmoothTransformation)
@@ -405,6 +419,7 @@ class MainWindow(QMainWindow):
                 a.setShortcut(key)
             a.triggered.connect(fn)
             m.addAction(a)
+        theme.add_menu(self, self.settings)
         hm = self.menuBar().addMenu("&Help")
         a = QAction("How to install a font on Windows", self)
         a.triggered.connect(lambda: GuideDialog(self).exec())
@@ -592,6 +607,7 @@ class MainWindow(QMainWindow):
 def run():
     app = QApplication(sys.argv)
     app.setApplicationName("FontFetch")
+    theme.init(QSettings(ORG, ORG))
     w = MainWindow()
     w.show()
     return app.exec()
